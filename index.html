@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>魏舒平 · 游戏生涯档案 | 川外 汉语国际教育</title>
+    <!-- 使用现代清晰无衬线字体 Inter + 系统级优化 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* 清爽浅色渐变背景，保留一点游戏质感但明亮 */
+            background: linear-gradient(145deg, #f4f9ff 0%, #e9f0fa 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: #1a2c3e;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        /* 极简抽象网格 (浅色半透明) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(#c0d9f0 0.6px, transparent 0.6px),
+                linear-gradient(90deg, #c0d9f0 0.6px, transparent 0.6px);
+            background-size: 32px 32px;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 柔和装饰光晕 */
+        .soft-glow {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(100, 180, 250, 0.1) 0%, rgba(255,255,240,0) 70%);
+            top: -20vh;
+            right: -15vw;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .soft-glow-2 {
+            position: fixed;
+            bottom: -15vh;
+            left: -10vw;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(210, 180, 255, 0.08) 0%, rgba(255,255,240,0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 轻质感卡片 - 白底微阴影，干净利落 */
+        .game-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            border: 1px solid rgba(70, 130, 200, 0.25);
+            box-shadow: 0 12px 28px -8px rgba(0, 20, 40, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+
+        .game-card:hover {
+            box-shadow: 0 20px 32px -12px rgba(0, 60, 100, 0.15);
+            border-color: rgba(70, 130, 200, 0.4);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        /* 徽章风格 - 浅色炫彩 */
+        .avatar-badge {
+            background: linear-gradient(115deg, #ffffff, #f0f7ff);
+            border-radius: 3rem;
+            padding: 0.4rem 1.8rem 0.4rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #a0c4ff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        /* 头像占位符容器样式 - 方便替换图片 */
+        .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            background: linear-gradient(145deg, #cbdde9, #e2edf7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #7a9bcb;
+        }
+        .avatar-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        /* 进度条轻量化 */
+        .progress-container {
+            background: #e2eaf5;
+            border-radius: 40px;
+            height: 8px;
+            width: 100%;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #2c7da0, #1f6392);
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+        }
+
+        /* 段位标签/圆润pill */
+        .rank-tag {
+            background: #eef3fc;
+            border-radius: 100px;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border-left: 3px solid #3b82f6;
+            color: #1f4a6e;
+            font-family: 'Inter', monospace;
+        }
+
+        .plat-rank { border-left-color: #10b981; color: #0a5c44; background: #e9faf5; }
+        .hunter-rank { border-left-color: #a855f7; color: #6b21a5; background: #f5f0ff; }
+
+        /* 游戏数据数字 — 相对精致但不过分夸张 */
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: 'Inter', monospace;
+            color: #1e4a76;
+            letter-spacing: -0.5px;
+        }
+
+        /* 清晰标题 */
+        .neon-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            background: linear-gradient(135deg, #1f6392, #2c3e66);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* 成就网格轻量 */
+        .achievement-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .achievement-item {
+            background: #f8fafd;
+            border-radius: 1.2rem;
+            padding: 0.5rem 1rem;
+            flex: 1 1 auto;
+            border: 1px solid #dce7f2;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f4662;
+        }
+
+        .achievement-item i {
+            font-size: 1.2rem;
+            margin-right: 8px;
+            color: #f1a23d;
+        }
+
+        /* banner内部区域 */
+        .gaming-banner {
+            background: #f0f6fe;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            border-bottom: 2px solid #7aa9d4;
+        }
+
+        hr {
+            border-color: #cfddee;
+            margin: 0.8rem 0;
+        }
+
+        /* 调整小时数字略小但可读 */
+        .hours-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2c6280;
+        }
+
+        /* 响应式 */
+        @media (max-width: 760px) {
+            body { padding: 1rem; }
+            .stat-number { font-size: 1.4rem; }
+            .avatar-placeholder { width: 70px; height: 70px; font-size: 1.8rem; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            opacity: 0.65;
+            font-size: 0.75rem;
+            color: #2c5a74;
+        }
+        
+        /* 辅助调整 */
+        .game-stats-block {
+            font-size: 0.9rem;
+        }
+        .badge-light {
+            background: #eef2f8;
+            border-radius: 30px;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+        }
+        i, .fas, .fab {
+            color: #3a7ca5;
+        }
+        /* 头部区域flex布局让头像和文字更协调 */
+        .header-main {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="soft-glow"></div>
+<div class="soft-glow-2"></div>
+
+<div class="container">
+    <!-- 头部信息：名字+学校+专业 浅色游戏风 + 醒目头像占位符 -->
+    <div class="game-card" style="padding: 1.5rem 2rem; margin-bottom: 2rem;">
+        <div class="header-main">
+            <!-- ===================================================== -->
+            <!-- 头像占位符区域：请将 "webwxgetmsgimg.jpg" 替换为您的实际图片文件名 -->
+            <!-- 支持 jpg, png, webp 格式，建议图片比例为 1:1 正方形 -->
+            <!-- 示例: <img class="avatar-placeholder" src="my_photo.png" alt="头像"> -->
+            <!-- ===================================================== -->
+            <img class="avatar-placeholder" src="webwxgetmsgimg.jpg" alt="个人头像" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23cbdde9%22/%3E%3Ctext x=%2250%22 y=%2267%22 text-anchor=%22middle%22 fill=%22%237a9bcb%22 font-size=%2240%22 font-weight=%22bold%22%3E魏%3C/text%3E%3C/svg%3E';">
+            <!-- 说明：如果图片找不到，会自动显示一个带“魏”字的SVG占位符，方便您确认路径 -->
+            <div>
+                <div class="avatar-badge">
+                    <i class="fas fa-gamepad" style="font-size: 1.6rem; color: #2c7da0;"></i>
+                    <span style="font-weight: 800; font-size: 1.6rem; letter-spacing: 1px; color: #1a4c6e;">魏舒平</span>
+                    <i class="fas fa-chevron-circle-right" style="color: #f3a683;"></i>
+                </div>
+                <div style="margin-top: 16px;">
+                    <p><i class="fas fa-university" style="width: 28px;"></i> <strong style="font-size: 1.1rem;">四川外国语大学</strong></p>
+                    <p><i class="fas fa-language" style="width: 28px;"></i> 汉语国际教育 · 跨文化传播者</p>
+                </div>
+            </div>
+            <div style="margin-left: auto; text-align: right;">
+                <div class="rank-tag plat-rank"><i class="fas fa-trophy"></i> 竞技档案 · 双端精英</div>
+                <div style="margin-top: 10px; font-size: 0.8rem; font-family: monospace;">
+                    <i class="fas fa-id-card"></i> Gamer ID: WeiPing_APEX
+                </div>
+                <div><i class="fas fa-calendar-alt"></i> 活跃赛季 · 永恒追猎</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心游戏数据：APEX + 第五人格 (游戏时长视觉缩小，数字适中) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; margin-bottom: 2rem;">
+        <!-- APEX 卡片 -->
+        <div class="game-card" style="padding: 1.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+                <h2 style="font-size: 1.5rem; font-weight: 700;"><i class="fab fa-fort-awesome"></i> APEX LEGENDS</h2>
+                <i class="fas fa-bolt" style="color: #e68a2e;"></i>
+            </div>
+            <!-- 时长部分缩小了视觉占比 -->
+            <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+                <span class="stat-number">677</span>
+                <span class="hours-text">小时</span>
+                <span style="margin-left: auto; background: #eef2f8; padding: 3px 10px; border-radius: 40px; font-size: 0.7rem;"><i class="fas fa-chart-line"></i> 总场次 ~2.1k</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-fill" style="width: 78%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 4px; margin-bottom: 16px; font-size: 0.8rem;">
+                <span><i class="fas fa-arrow-up"></i> 排位进度</span>
+                <span><strong>白金 IV · 冲刺中</strong></span>
+            </div>
+            <div class="gaming-banner">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-medal" style="font-size: 1.8rem; color: #e6a017;"></i>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.1rem;">最高段位 · 白金四</div>
+                        <div style="font-size: 0.7rem;">猎杀者预备役 | 场均伤害 620</div>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div style="display: flex; gap: 1rem; margin-top: 0.6rem; font-size: 0.8rem;">
+                <span><i class="fas fa-skull"></i> 传奇：恶灵/地平线</span>
+                <span><i class="fas fa-crosshairs"></i> K/D 1.48</span>
+            </div>
+        </div>
+
+        <!-- 第五人格 监管者卡片 -->
+        <div class="game-card" style="padding: 1.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+                <h2 style="font-size: 1.5rem; font-weight: 700;"><i class="fas fa-mask"></i> 第五人格 · 监管者</h2>
+                <i class="fas fa-crown" style="color: #cb6e2e;"></i>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+                <span class="stat-number">3,000</span>
+                <span class="hours-text">小时</span>
+                <span style="margin-left: auto; background: #eef2f8; padding: 3px 10px; border-radius: 40px; font-size: 0.7rem;"><i class="fas fa-hourglass-half"></i> 资深狩猎者</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-fill" style="width: 94%; background: linear-gradient(90deg, #8b5cf6, #6d28d9);"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 4px; margin-bottom: 16px; font-size: 0.8rem;">
+                <span><i class="fas fa-chart-simple"></i> 监管阵营精通度</span>
+                <span><strong>殿堂七阶 · 恐惧化身</strong></span>
+            </div>
+            <div class="gaming-banner" style="background: #f5f0fe; border-bottom-color: #b57bee;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-dragon" style="font-size: 1.8rem; color: #9b4dff;"></i>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.1rem;">最高段位 · 七阶 监管者</div>
+                        <div style="font-size: 0.7rem;">恐怖支配率 84% | 四抓率 67%</div>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div style="display: flex; gap: 1rem; margin-top: 0.6rem; font-size: 0.8rem;">
+                <span><i class="fas fa-ghost"></i> 专精：红蝶/邦邦</span>
+                <span><i class="fas fa-chart-line"></i> 认知分 11900+</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 荣誉殿堂 & 成就专区 清晰简洁 -->
+    <div class="game-card" style="padding: 1.5rem; margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+            <i class="fas fa-award" style="font-size: 1.8rem; color: #f3a683;"></i>
+            <h2 class="neon-title" style="font-size: 1.5rem;">🏆 卓越成就殿堂</h2>
+        </div>
+        <div class="achievement-grid">
+            <div class="achievement-item"><i class="fas fa-chart-simple"></i> APEX 白金四段位徽章 (S16-S20)</div>
+            <div class="achievement-item"><i class="fas fa-crown"></i> 第五人格 · 七阶恐惧支配者</div>
+            <div class="achievement-item"><i class="fas fa-hourglass-half"></i> 3000h 第五人格殿堂监管常驻</div>
+            <div class="achievement-item"><i class="fas fa-fire"></i> 竞技狂热 · 单赛季监管胜场 340+</div>
+            <div class="achievement-item"><i class="fas fa-users"></i> 川外电竞社核心队员 · 高校联赛四强</div>
+            <div class="achievement-item"><i class="fas fa-microphone-alt"></i> 汉语国际教育 · 游戏本地化研究</div>
+        </div>
+        <div style="margin-top: 1.2rem; background: #f8fcfd; border-radius: 1.2rem; padding: 0.9rem; border: 1px solid #d0e2f0;">
+            <i class="fas fa-quote-left" style="color: #3a7ca5;"></i> “从四川外国语大学的语言殿堂到电子竞技的博弈前线，677小时APEX练就战术意识，3000小时第五人格铸就心理压迫。白金与七阶，皆是通往更高领域的勋章。”
+            <div style="margin-top: 8px; font-weight: 600;">—— 魏舒平 · 竞技哲学</div>
+        </div>
+    </div>
+
+    <!-- 数据分析 + 学术实践区 -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.6rem;">
+        <!-- 时长占比 - 图表精致缩小 -->
+        <div class="game-card" style="padding: 1.3rem;">
+            <h3 style="font-size: 1.2rem;"><i class="fas fa-chart-pie"></i> 游戏时长分布</h3>
+            <div style="margin: 1rem 0;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;"><span><i class="fab fa-fort-awesome"></i> APEX 677h</span> <span>18.4%</span></div>
+                <div class="progress-container"><div class="progress-fill" style="width: 18.4%; background: #f9a26c;"></div></div>
+                <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.85rem;"><span><i class="fas fa-mask"></i> 第五人格 3,000h</span> <span>81.6%</span></div>
+                <div class="progress-container"><div class="progress-fill" style="width: 81.6%; background: #a579e6;"></div></div>
+            </div>
+            <div class="rank-tag" style="margin-top: 4px;"><i class="fas fa-brain"></i> 战术分析师 · 非对称竞技专精</div>
+        </div>
+
+        <!-- 近期赛季高光 -->
+        <div class="game-card" style="padding: 1.3rem;">
+            <h3 style="font-size: 1.2rem;"><i class="fas fa-flag-checkered"></i> 近期赛季战绩</h3>
+            <ul style="list-style: none; margin-top: 0.8rem;">
+                <li style="margin-bottom: 10px; font-size: 0.85rem;"><i class="fas fa-gamepad"></i> <strong>APEX 白金四</strong> — KD 1.52，最高伤害1876</li>
+                <li style="margin-bottom: 10px; font-size: 0.85rem;"><i class="fas fa-ghost"></i> <strong>第五人格 七阶监管</strong> — 胜率73.5%，四抓率67%</li>
+                <li style="font-size: 0.85rem;"><i class="fas fa-tasks"></i> 川外校级电竞邀请赛 · 监管者MVP</li>
+            </ul>
+        </div>
+
+        <!-- 学术与游戏结合亮点 -->
+        <div class="game-card" style="padding: 1.3rem;">
+            <h3 style="font-size: 1.2rem;"><i class="fas fa-id-card"></i> 跨学科实践</h3>
+            <p style="margin-top: 10px; font-size: 0.85rem; line-height: 1.4;">四川外国语大学 汉语国际教育专业，将竞技游戏术语、社群文化与对外汉语教学融合，研究电竞语境下的语言传播策略。</p>
+            <div style="margin-top: 0.8rem;">
+                <span class="rank-tag"><i class="fas fa-globe"></i> 双语游戏解说员</span>
+                <span class="rank-tag" style="margin-left: 8px;"><i class="fas fa-chalkboard-user"></i> 电竞文化沙龙主理人</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 动态目标标语 浅色融合 -->
+    <div style="margin-top: 2rem; text-align: center;">
+        <div class="game-card" style="display: inline-block; padding: 0.5rem 1.5rem; background: #f3f9ff; border: 1px solid #cde1f0;">
+            <i class="fas fa-sync-alt fa-spin"></i> 本赛季目标：冲击APEX钻石 & 第五人格巅峰七阶三星 · 追猎不止 
+            <i class="fas fa-fire"></i>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 魏舒平 · 游戏生涯档案 | 四川外国语大学 汉语国际教育 | 数据更新至最新赛季</p>
+        <p style="margin-top: 4px;"><i class="fas fa-dice-d6"></i> 传奇永不熄 · 下一个段位见  <i class="fas fa-dice-d20"></i></p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // 控制台个性输出
+        console.log("%c✨ 魏舒平 · 浅色游戏档案 | APEX白金四 | 第五人格七阶监管者 ✨", "color: #1e6f5c; font-size: 13px; font-weight: bold;");
+        // 进度条平滑动画
+        const fillers = document.querySelectorAll('.progress-fill');
+        fillers.forEach(bar => {
+            const targetW = bar.style.width;
+            if (targetW) {
+                bar.style.transition = "width 0.8s ease-out";
+                bar.style.width = "0%";
+                setTimeout(() => {
+                    bar.style.width = targetW;
+                }, 100);
+            }
+        });
+    })();
+</script>
+</body>
+</html>
